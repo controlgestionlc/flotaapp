@@ -245,7 +245,7 @@ function renderInforme(empresa, trucks, ordersIn) {
         '<p style="font-size:14px;color:#333;margin:0 0 14px">Junto con saludar, comparto el informe del estado actual de Camiones. A continuación se detallan los equipos que mantienen una orden de trabajo activa, con los datos, documentos asociados y sus montos, además de las observaciones registradas por el Supervisor.</p>' +
         resumen +
         cuerpoOrdenes +
-        '<p style="font-size:13px;color:#8a909a;margin:18px 0 0">Este informe se genera de forma automática. Ante cualquier consulta o novedad, quedamos atentos.</p>' +
+        '<p style="font-size:13px;color:#8a909a;margin:18px 0 0">Este informe se genera de forma automática. Ante cualquier consulta o novedad, quedo atento.</p>' +
         '<p style="font-size:13px;color:#555;margin:14px 0 6px">Saludos,</p>' + FIRMA_HTML +
       "</div>" +
     "</div>";
