@@ -3,7 +3,7 @@
   "description": "Informe programado de estado de camiones (Bitácora de Camiones)",
   "type": "commonjs",
   "engines": {
-    "node": "20"
+    "node": "22"
   },
   "main": "index.js",
   "scripts": {

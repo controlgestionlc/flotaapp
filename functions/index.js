@@ -25,6 +25,20 @@ const db = admin.firestore();
 
 const TZ = "America/Santiago";
 const ASUNTO = "Informe estado de Camiones";
+const LOGO_URL = "https://controlgestionlc.github.io/flotaapp/firma-logo.png";
+const FIRMA_HTML =
+  '<table role="presentation" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin-top:2px">' +
+    "<tr>" +
+      '<td style="vertical-align:middle;padding-right:16px;border-right:3px solid #7cb342">' +
+        '<img src="' + LOGO_URL + '" alt="La Cabaña Forestal" width="118" style="display:block;width:118px;height:auto;border:0">' +
+      "</td>" +
+      '<td style="vertical-align:middle;padding-left:16px;font-family:Arial,Helvetica,sans-serif">' +
+        '<div style="font-size:15px;font-weight:700;color:#2b2b2b;letter-spacing:.5px">RODRIGO BRIONES FRIZ</div>' +
+        '<div style="font-size:11px;color:#5a9e3a;letter-spacing:.5px;margin:1px 0 7px">ADMINISTRACIÓN Y CONTROL DE GESTIÓN</div>' +
+        '<div style="font-size:12px;color:#555;line-height:1.55">+56 9 6248 2861 / 45-265 6414<br>rbriones@forestallacabana.cl<br>Pedro de Oña 299, Angol</div>' +
+      "</td>" +
+    "</tr>" +
+  "</table>";
 
 // Credenciales SMTP (se definen con: firebase functions:secrets:set NOMBRE)
 const SMTP_HOST = defineSecret("SMTP_HOST");
@@ -228,11 +242,11 @@ function renderInforme(empresa, trucks, ordersIn) {
       "</div>" +
       '<div style="padding:18px 20px;background:#f6f5f1;border-radius:0 0 10px 10px">' +
         '<p style="font-size:14px;color:#333;margin:0 0 12px">Estimados,</p>' +
-        '<p style="font-size:14px;color:#333;margin:0 0 14px">Junto con saludar, compartimos el informe de estado de la flota. A continuación se detallan los camiones que actualmente mantienen una orden de trabajo activa, con los datos de cada orden, los documentos asociados y sus montos, además de las observaciones registradas por el supervisor.</p>' +
+        '<p style="font-size:14px;color:#333;margin:0 0 14px">Junto con saludar, comparto el informe del estado actual de Camiones. A continuación se detallan los equipos que mantienen una orden de trabajo activa, con los datos, documentos asociados y sus montos, además de las observaciones registradas por el Supervisor.</p>' +
         resumen +
         cuerpoOrdenes +
         '<p style="font-size:13px;color:#8a909a;margin:18px 0 0">Este informe se genera de forma automática. Ante cualquier consulta o novedad, quedamos atentos.</p>' +
-        '<p style="font-size:13px;color:#555;margin:6px 0 0">Saludos cordiales,<br>' + esc(nombreEmpresa) + "</p>" +
+        '<p style="font-size:13px;color:#555;margin:14px 0 6px">Saludos,</p>' + FIRMA_HTML +
       "</div>" +
     "</div>";
 
@@ -242,7 +256,8 @@ function renderInforme(empresa, trucks, ordersIn) {
       const t = trucks[o.truckId] || {};
       return "- " + [t.num, t.patente].filter(Boolean).join(" ") + (o.otNumero ? " (" + o.otNumero + ")" : "") +
         ": " + (o.titulo || "") + " | " + (EST[o.estado] || o.estado) + " | Total " + clp(orderTotal(o));
-    }).join("\n") : "No hay camiones con orden de trabajo activa.");
+    }).join("\n") : "No hay camiones con orden de trabajo activa.") +
+    "\n\nSaludos,\nRodrigo Briones Friz\nAdministración y Control de Gestión\nTransportes La Cabaña";
 
   return { html, texto, count: orders.length };
 }
