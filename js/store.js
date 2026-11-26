@@ -357,6 +357,14 @@ export const store = {
   },
   async saveCompany(data) { return A.set("config", "empresa", Object.assign({ id: "empresa" }, data)); },
 
+  // --- informe por correo (lo lee la Cloud Function programada) ---
+  async getEmailConfig() {
+    let c = null;
+    try { c = await A.get("config", "email"); } catch (e) { c = null; }
+    return Object.assign({ activo: false, destinatarios: [] }, c || {});
+  },
+  async saveEmailConfig(data) { return A.set("config", "email", Object.assign({ id: "email" }, data)); },
+
   // --- usuarios ---
   async listUsers() { return (await A.list("users")).sort((a,b)=> (a.nombre||"").localeCompare(b.nombre||"")); },
   async createUser(data) { return A.createAuthUser(data); },
@@ -389,8 +397,9 @@ export const store = {
   async addBitacora(data) { return A.add("bitacora", data); },
   async listOrders() { return (await A.list("orders")).sort((a,b)=> (b.createdAt||0)-(a.createdAt||0)); },
   async saveOrder(id, data) {
-    if (id) { await A.set("orders", id, data); return id; }
-    return A.add("orders", data);
+    const stamped = Object.assign({}, data, { updatedAt: Date.now() });
+    if (id) { await A.set("orders", id, stamped); return id; }
+    return A.add("orders", stamped);
   },
 
   // --- combustible ---
